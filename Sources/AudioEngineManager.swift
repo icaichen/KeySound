@@ -39,9 +39,7 @@ class AudioEngineManager: ObservableObject {
         "Mahjong": 1.0,
         "Thocky": 0.9,
         "Creamy": 0.9,
-        "iPhone": 0.4,
         "BlackBerry": 0.7,
-        "Opera_GX": 0.7,
         "ALPS": 0.8
     ]
     

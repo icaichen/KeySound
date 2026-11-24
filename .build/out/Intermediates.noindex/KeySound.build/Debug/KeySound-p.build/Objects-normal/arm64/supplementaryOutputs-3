@@ -1,0 +1,23 @@
+{
+  "/Users/chencai/Development/Keysound/KeyboardSoundSimulator/Sources/ProManager.swift" : {
+    "const-values" : "/Users/chencai/Development/Keysound/KeyboardSoundSimulator/.build/out/Intermediates.noindex/KeySound.build/Debug/KeySound-p.build/Objects-normal/arm64/ProManager.swiftconstvalues",
+    "dependencies" : "/Users/chencai/Development/Keysound/KeyboardSoundSimulator/.build/out/Intermediates.noindex/KeySound.build/Debug/KeySound-p.build/Objects-normal/arm64/ProManager.d",
+    "diagnostics" : "/Users/chencai/Development/Keysound/KeyboardSoundSimulator/.build/out/Intermediates.noindex/KeySound.build/Debug/KeySound-p.build/Objects-normal/arm64/ProManager.dia",
+    "object" : "/Users/chencai/Development/Keysound/KeyboardSoundSimulator/.build/out/Intermediates.noindex/KeySound.build/Debug/KeySound-p.build/Objects-normal/arm64/ProManager.o",
+    "swift-dependencies" : "/Users/chencai/Development/Keysound/KeyboardSoundSimulator/.build/out/Intermediates.noindex/KeySound.build/Debug/KeySound-p.build/Objects-normal/arm64/ProManager.swiftdeps"
+  },
+  "/Users/chencai/Development/Keysound/KeyboardSoundSimulator/Sources/ProUpgradeView.swift" : {
+    "const-values" : "/Users/chencai/Development/Keysound/KeyboardSoundSimulator/.build/out/Intermediates.noindex/KeySound.build/Debug/KeySound-p.build/Objects-normal/arm64/ProUpgradeView.swiftconstvalues",
+    "dependencies" : "/Users/chencai/Development/Keysound/KeyboardSoundSimulator/.build/out/Intermediates.noindex/KeySound.build/Debug/KeySound-p.build/Objects-normal/arm64/ProUpgradeView.d",
+    "diagnostics" : "/Users/chencai/Development/Keysound/KeyboardSoundSimulator/.build/out/Intermediates.noindex/KeySound.build/Debug/KeySound-p.build/Objects-normal/arm64/ProUpgradeView.dia",
+    "object" : "/Users/chencai/Development/Keysound/KeyboardSoundSimulator/.build/out/Intermediates.noindex/KeySound.build/Debug/KeySound-p.build/Objects-normal/arm64/ProUpgradeView.o",
+    "swift-dependencies" : "/Users/chencai/Development/Keysound/KeyboardSoundSimulator/.build/out/Intermediates.noindex/KeySound.build/Debug/KeySound-p.build/Objects-normal/arm64/ProUpgradeView.swiftdeps"
+  },
+  "/Users/chencai/Development/Keysound/KeyboardSoundSimulator/Sources/Recipe/AISoundDesigner.swift" : {
+    "const-values" : "/Users/chencai/Development/Keysound/KeyboardSoundSimulator/.build/out/Intermediates.noindex/KeySound.build/Debug/KeySound-p.build/Objects-normal/arm64/AISoundDesigner.swiftconstvalues",
+    "dependencies" : "/Users/chencai/Development/Keysound/KeyboardSoundSimulator/.build/out/Intermediates.noindex/KeySound.build/Debug/KeySound-p.build/Objects-normal/arm64/AISoundDesigner.d",
+    "diagnostics" : "/Users/chencai/Development/Keysound/KeyboardSoundSimulator/.build/out/Intermediates.noindex/KeySound.build/Debug/KeySound-p.build/Objects-normal/arm64/AISoundDesigner.dia",
+    "object" : "/Users/chencai/Development/Keysound/KeyboardSoundSimulator/.build/out/Intermediates.noindex/KeySound.build/Debug/KeySound-p.build/Objects-normal/arm64/AISoundDesigner.o",
+    "swift-dependencies" : "/Users/chencai/Development/Keysound/KeyboardSoundSimulator/.build/out/Intermediates.noindex/KeySound.build/Debug/KeySound-p.build/Objects-normal/arm64/AISoundDesigner.swiftdeps"
+  }
+}

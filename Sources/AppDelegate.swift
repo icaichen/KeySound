@@ -51,6 +51,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             }
             .store(in: &cancellables)
 
+        #if DIRECT_DISTRIBUTION
         UpdateManager.shared.$availableUpdate
             .receive(on: DispatchQueue.main)
             .sink { [weak self] _ in
@@ -59,6 +60,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             .store(in: &cancellables)
 
         UpdateManager.shared.checkInBackgroundIfNeeded()
+        #endif
 
         NSWorkspace.shared.notificationCenter.addObserver(
             forName: NSWorkspace.didWakeNotification,
@@ -70,6 +72,20 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
                 self.setupEventTap()
             } else if let tap = self.eventTap {
                 CGEvent.tapEnable(tap: tap, enable: true)
+            }
+        }
+
+        DistributedNotificationCenter.default().addObserver(
+            forName: NSNotification.Name("com.apple.accessibility.api"),
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) {
+                guard let self else { return }
+                if self.eventTap == nil {
+                    self.setupEventTap()
+                }
+                self.updateMenu()
             }
         }
 
@@ -89,22 +105,15 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     @objc func openAccessibilityHelp() {
         let alert = NSAlert()
         alert.messageText = "Accessibility Access Required"
-        alert.informativeText = "KeySound needs Accessibility permission to detect key presses.\n\nApp location:\n\(Bundle.main.bundlePath)\n\nEnable KeySound in System Settings → Privacy & Security → Accessibility, then restart the app."
-        alert.alertStyle = .warning
+        alert.informativeText = "KeySound needs Accessibility permission to play sounds as you type.\n\nTurn on KeySound in System Settings → Privacy & Security → Accessibility."
+        alert.alertStyle = .informational
         alert.addButton(withTitle: "Open System Settings")
-        alert.addButton(withTitle: "Reveal App in Finder")
-        alert.addButton(withTitle: "Restart App")
         alert.addButton(withTitle: "Cancel")
 
-        let response = alert.runModal()
-        if response == .alertFirstButtonReturn {
+        if alert.runModal() == .alertFirstButtonReturn {
             if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility") {
                 NSWorkspace.shared.open(url)
             }
-        } else if response == .alertSecondButtonReturn {
-            NSWorkspace.shared.activateFileViewerSelecting([Bundle.main.bundleURL])
-        } else if response == .alertThirdButtonReturn {
-            relaunchApp()
         }
     }
 
@@ -278,6 +287,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
         menu.addItem(NSMenuItem(title: "Settings & Credits…", action: #selector(openSettingsWindow), keyEquivalent: ","))
 
+        #if DIRECT_DISTRIBUTION
         let updateTitle: String
         if let update = UpdateManager.shared.availableUpdate {
             updateTitle = "⬆︎ Update Available (v\(update.version))…"
@@ -285,6 +295,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             updateTitle = "Check for Updates…"
         }
         menu.addItem(NSMenuItem(title: updateTitle, action: #selector(checkForUpdatesMenuAction), keyEquivalent: ""))
+        #endif
 
         menu.addItem(NSMenuItem.separator())
         menu.addItem(NSMenuItem(title: "Quit", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
@@ -446,14 +457,16 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             CGEvent.tapEnable(tap: tap, enable: true)
             eventTapRecoveryTimer?.invalidate()
             eventTapRecoveryTimer = nil
+            updateMenu()
         } else if eventTapRecoveryTimer == nil {
-            eventTapRecoveryTimer = Timer.scheduledTimer(withTimeInterval: 3.0, repeats: true) { [weak self] _ in
+            eventTapRecoveryTimer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { [weak self] _ in
                 guard let self else { return }
                 if self.eventTap == nil {
                     self.setupEventTap()
                 } else {
                     self.eventTapRecoveryTimer?.invalidate()
                     self.eventTapRecoveryTimer = nil
+                    self.updateMenu()
                 }
             }
         }

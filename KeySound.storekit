@@ -1,0 +1,51 @@
+{
+  "identifier" : "A1B2C3D4-E5F6-4789-ABCD-0123456789AB",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+    {
+      "displayPrice" : "9.99",
+      "familyShareable" : false,
+      "internalID" : "KSPRO001",
+      "localizations" : [
+        {
+          "description" : "Unlock all AI Sound Studio packs and receive 15 AI Sound Credits.",
+          "displayName" : "KeySound Pro Pass",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "com.keysound.pro",
+      "referenceName" : "KeySound Pro Pass",
+      "type" : "NonConsumable"
+    },
+    {
+      "displayPrice" : "4.99",
+      "familyShareable" : false,
+      "internalID" : "KSCRD020",
+      "localizations" : [
+        {
+          "description" : "Add 20 AI Sound Credits to generate custom mechanical keyboard sound packs.",
+          "displayName" : "20 AI Sound Credits",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "com.keysound.credits.20",
+      "referenceName" : "20 AI Sound Credits",
+      "type" : "Consumable"
+    }
+  ],
+  "settings" : {
+    "_failTransactionsEnabled" : false,
+    "_storeKitErrors" : [
+
+    ]
+  },
+  "subscriptionGroups" : [
+
+  ],
+  "version" : {
+    "major" : 3,
+    "minor" : 0
+  }
+}

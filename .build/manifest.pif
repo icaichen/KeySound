@@ -5,11 +5,11 @@
       "name" : "KeySound",
       "path" : "/Users/chencai/Development/Keysound/KeyboardSoundSimulator",
       "projects" : [
-        "7c20fab14b9a9f014bb37b5b2d0694f2ead11bd38300d86cde7a130f8ab75095",
+        "2a02458198b59786d043c0c49c525e331f35606b5a19c512be21b45162d79f7d",
         "f1de6063a5853e52aed3052c19a72879690d8dc4ccb57fa171b7e4d31a1de128"
       ]
     },
-    "signature" : "01c1269a925034e571a273f248935d382cdc899ed03cb27f2471e0f6e9bfee94",
+    "signature" : "ced3021c4bbd56c63cef31ce2ebd215d8b182ce784ed704f77cf3f20db73e82a",
     "type" : "workspace"
   },
   {
@@ -321,6 +321,14 @@
               {
                 "fileType" : "sourcecode.swift",
                 "guid" : "PACKAGE:keyboardsoundsimulator::MAINGROUP::REF_2::REF_15",
+                "name" : "StoreKitManager.swift",
+                "path" : "StoreKitManager.swift",
+                "sourceTree" : "<group>",
+                "type" : "file"
+              },
+              {
+                "fileType" : "sourcecode.swift",
+                "guid" : "PACKAGE:keyboardsoundsimulator::MAINGROUP::REF_2::REF_16",
                 "name" : "UpdateManager.swift",
                 "path" : "UpdateManager.swift",
                 "sourceTree" : "<group>",
@@ -328,7 +336,7 @@
               },
               {
                 "fileType" : "sourcecode.swift",
-                "guid" : "PACKAGE:keyboardsoundsimulator::MAINGROUP::REF_2::REF_16",
+                "guid" : "PACKAGE:keyboardsoundsimulator::MAINGROUP::REF_2::REF_17",
                 "name" : "main.swift",
                 "path" : "main.swift",
                 "sourceTree" : "<group>",
@@ -490,6 +498,14 @@
               {
                 "fileType" : "sourcecode.swift",
                 "guid" : "PACKAGE:keyboardsoundsimulator::MAINGROUP::REF_6::REF_15",
+                "name" : "StoreKitManager.swift",
+                "path" : "StoreKitManager.swift",
+                "sourceTree" : "<group>",
+                "type" : "file"
+              },
+              {
+                "fileType" : "sourcecode.swift",
+                "guid" : "PACKAGE:keyboardsoundsimulator::MAINGROUP::REF_6::REF_16",
                 "name" : "UpdateManager.swift",
                 "path" : "UpdateManager.swift",
                 "sourceTree" : "<group>",
@@ -497,7 +513,7 @@
               },
               {
                 "fileType" : "sourcecode.swift",
-                "guid" : "PACKAGE:keyboardsoundsimulator::MAINGROUP::REF_6::REF_16",
+                "guid" : "PACKAGE:keyboardsoundsimulator::MAINGROUP::REF_6::REF_17",
                 "name" : "main.swift",
                 "path" : "main.swift",
                 "sourceTree" : "<group>",
@@ -523,13 +539,13 @@
       "projectIsPackage" : "true",
       "projectName" : "KeySound",
       "targets" : [
-        "2a7e1d2f89b017929e7e01db0ee14318f34829da4b51195ebeeaa887870b8a75",
+        "1c1b275d6a2dbb3bcfadd3579349428b9b90e7d140a6fe54b11c78ca3b26d973",
         "889d836b7e3a9214f0a4c64ccb1b1ab1a3832635362ea4c92ca514a429907d9a",
-        "029a12f27144a62a4340849e8dda4d720e57a1d06ff4bc276fff2bfc0c2e99e5",
+        "df565018cc31145d9d85595f10d6f10bf818bbc89b5561f23cbcc396021c21ae",
         "1f5f2b261975726b560eba8c2cc206b2ba17432d6a5d90be77cc236359f4eba2"
       ]
     },
-    "signature" : "7c20fab14b9a9f014bb37b5b2d0694f2ead11bd38300d86cde7a130f8ab75095",
+    "signature" : "2a02458198b59786d043c0c49c525e331f35606b5a19c512be21b45162d79f7d",
     "type" : "project"
   },
   {
@@ -794,6 +810,15 @@
 
               ],
               "removeHeadersOnCopy" : "false"
+            },
+            {
+              "codeSignOnCopy" : "false",
+              "fileReference" : "PACKAGE:keyboardsoundsimulator::MAINGROUP::REF_2::REF_17",
+              "guid" : "PACKAGE-PRODUCT:keyboardsoundsimulator_KeySound.KeySound::BUILDPHASE_0::17",
+              "platformFilters" : [
+
+              ],
+              "removeHeadersOnCopy" : "false"
             }
           ],
           "guid" : "PACKAGE-PRODUCT:keyboardsoundsimulator_KeySound.KeySound::BUILDPHASE_0",
@@ -824,7 +849,7 @@
       "productTypeIdentifier" : "com.apple.product-type.tool",
       "type" : "standard"
     },
-    "signature" : "2a7e1d2f89b017929e7e01db0ee14318f34829da4b51195ebeeaa887870b8a75",
+    "signature" : "1c1b275d6a2dbb3bcfadd3579349428b9b90e7d140a6fe54b11c78ca3b26d973",
     "type" : "target"
   },
   {
@@ -1235,6 +1260,15 @@
 
               ],
               "removeHeadersOnCopy" : "false"
+            },
+            {
+              "codeSignOnCopy" : "false",
+              "fileReference" : "PACKAGE:keyboardsoundsimulator::MAINGROUP::REF_6::REF_17",
+              "guid" : "PACKAGE-TARGET:KeySound--49DDF7F62598C9C6-testable::BUILDPHASE_0::17",
+              "platformFilters" : [
+
+              ],
+              "removeHeadersOnCopy" : "false"
             }
           ],
           "guid" : "PACKAGE-TARGET:KeySound--49DDF7F62598C9C6-testable::BUILDPHASE_0",
@@ -1265,7 +1299,7 @@
       "productTypeIdentifier" : "org.swift.product-type.common.object",
       "type" : "standard"
     },
-    "signature" : "029a12f27144a62a4340849e8dda4d720e57a1d06ff4bc276fff2bfc0c2e99e5",
+    "signature" : "df565018cc31145d9d85595f10d6f10bf818bbc89b5561f23cbcc396021c21ae",
     "type" : "target"
   },
   {

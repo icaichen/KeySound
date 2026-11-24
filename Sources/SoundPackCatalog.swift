@@ -173,22 +173,6 @@ enum SoundPackCatalog {
             summary: "Earlier synthesized linear profile.",
             license: "Original"
         ),
-        "Opera_GX": SoundPackInfo(
-            id: "Opera_GX",
-            displayName: "Opera GX (Synth)",
-            category: .classic,
-            feel: .novelty,
-            summary: "Synthesized sci-fi browser typing sound.",
-            license: "Original"
-        ),
-        "iPhone": SoundPackInfo(
-            id: "iPhone",
-            displayName: "iPhone Tap (Synth)",
-            category: .classic,
-            feel: .novelty,
-            summary: "Synthesized touchscreen keyboard tap.",
-            license: "Original"
-        ),
         "BlackBerry": SoundPackInfo(
             id: "BlackBerry",
             displayName: "BlackBerry (Synth)",

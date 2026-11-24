@@ -67,6 +67,7 @@ struct SettingsView: View {
                                 .foregroundColor(.secondary)
                         }
 
+                        #if DIRECT_DISTRIBUTION
                         if let msg = updater.statusMessage {
                             Text(msg)
                                 .font(.caption)
@@ -87,6 +88,11 @@ struct SettingsView: View {
                                 .disabled(updater.isInstalling)
                             }
                         }
+                        #else
+                        Text("Updates are managed automatically via the Mac App Store.")
+                            .font(.caption)
+                            .foregroundColor(.secondary)
+                        #endif
                     }
                     .padding(.vertical, 4)
                 }

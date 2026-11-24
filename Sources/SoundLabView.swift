@@ -6,8 +6,8 @@ import UniformTypeIdentifiers
 
 struct SoundLabView: View {
     enum LabTab: String, CaseIterable {
-        case mixer = "Switch Mixer"
-        case studio = "AI Sound Studio · PRO"
+        case mixer = "Switch Mixer · PRO"
+        case studio = "AI Sound Studio"
     }
 
     @ObservedObject private var pro = ProManager.shared
@@ -94,6 +94,27 @@ struct SoundLabView: View {
     private var mixerTabContent: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
+                if !pro.canSaveManualMix {
+                    HStack(spacing: 10) {
+                        Image(systemName: "lock.fill")
+                            .foregroundColor(.accentColor)
+                        Text("Free Preview — Tweak and audition any 3-layer mix. Pro Pass ($9.99) permanently unlocks saving & applying mixes offline (0 AI credits).")
+                            .font(.caption)
+                            .foregroundColor(.secondary)
+                        Spacer()
+                        Button("Upgrade…") {
+                            if let delegate = NSApp.delegate as? AppDelegate {
+                                delegate.openProUpgradeWindow()
+                            }
+                        }
+                        .buttonStyle(.borderedProminent)
+                        .controlSize(.small)
+                    }
+                    .padding(10)
+                    .background(Color.accentColor.opacity(0.08))
+                    .cornerRadius(8)
+                }
+
                 header
                 acousticMatrixSection
                 layerSection(
@@ -651,7 +672,13 @@ struct SoundLabView: View {
 
     private var footer: some View {
         HStack(spacing: 8) {
-            Button("Save Mix") {
+            Button(pro.canSaveManualMix ? "Save Mix" : "Save Mix (Pro)") {
+                guard pro.canSaveManualMix else {
+                    if let delegate = NSApp.delegate as? AppDelegate {
+                        delegate.openProUpgradeWindow()
+                    }
+                    return
+                }
                 var toSave = recipe
                 let trimmed = toSave.meta.name.trimmingCharacters(in: .whitespacesAndNewlines)
                 toSave.meta.name = trimmed.isEmpty ? "My Custom Mix" : trimmed
@@ -669,7 +696,13 @@ struct SoundLabView: View {
             }
             .buttonStyle(.borderedProminent)
 
-            Button("Use This Sound") {
+            Button(pro.canSaveManualMix ? "Use This Sound" : "Use This Sound (Pro)") {
+                guard pro.canSaveManualMix else {
+                    if let delegate = NSApp.delegate as? AppDelegate {
+                        delegate.openProUpgradeWindow()
+                    }
+                    return
+                }
                 AudioEngineManager.shared.saveRecipe(recipe)
                 AudioEngineManager.shared.updateRecipe(recipe)
                 if let delegate = NSApp.delegate as? AppDelegate {

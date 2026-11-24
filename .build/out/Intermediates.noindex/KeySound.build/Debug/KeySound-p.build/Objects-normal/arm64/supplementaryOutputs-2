@@ -1,0 +1,23 @@
+{
+  "/Users/chencai/Development/Keysound/KeyboardSoundSimulator/Sources/AudioSettings.swift" : {
+    "const-values" : "/Users/chencai/Development/Keysound/KeyboardSoundSimulator/.build/out/Intermediates.noindex/KeySound.build/Debug/KeySound-p.build/Objects-normal/arm64/AudioSettings.swiftconstvalues",
+    "dependencies" : "/Users/chencai/Development/Keysound/KeyboardSoundSimulator/.build/out/Intermediates.noindex/KeySound.build/Debug/KeySound-p.build/Objects-normal/arm64/AudioSettings.d",
+    "diagnostics" : "/Users/chencai/Development/Keysound/KeyboardSoundSimulator/.build/out/Intermediates.noindex/KeySound.build/Debug/KeySound-p.build/Objects-normal/arm64/AudioSettings.dia",
+    "object" : "/Users/chencai/Development/Keysound/KeyboardSoundSimulator/.build/out/Intermediates.noindex/KeySound.build/Debug/KeySound-p.build/Objects-normal/arm64/AudioSettings.o",
+    "swift-dependencies" : "/Users/chencai/Development/Keysound/KeyboardSoundSimulator/.build/out/Intermediates.noindex/KeySound.build/Debug/KeySound-p.build/Objects-normal/arm64/AudioSettings.swiftdeps"
+  },
+  "/Users/chencai/Development/Keysound/KeyboardSoundSimulator/Sources/EnvConfig.swift" : {
+    "const-values" : "/Users/chencai/Development/Keysound/KeyboardSoundSimulator/.build/out/Intermediates.noindex/KeySound.build/Debug/KeySound-p.build/Objects-normal/arm64/EnvConfig.swiftconstvalues",
+    "dependencies" : "/Users/chencai/Development/Keysound/KeyboardSoundSimulator/.build/out/Intermediates.noindex/KeySound.build/Debug/KeySound-p.build/Objects-normal/arm64/EnvConfig.d",
+    "diagnostics" : "/Users/chencai/Development/Keysound/KeyboardSoundSimulator/.build/out/Intermediates.noindex/KeySound.build/Debug/KeySound-p.build/Objects-normal/arm64/EnvConfig.dia",
+    "object" : "/Users/chencai/Development/Keysound/KeyboardSoundSimulator/.build/out/Intermediates.noindex/KeySound.build/Debug/KeySound-p.build/Objects-normal/arm64/EnvConfig.o",
+    "swift-dependencies" : "/Users/chencai/Development/Keysound/KeyboardSoundSimulator/.build/out/Intermediates.noindex/KeySound.build/Debug/KeySound-p.build/Objects-normal/arm64/EnvConfig.swiftdeps"
+  },
+  "/Users/chencai/Development/Keysound/KeyboardSoundSimulator/Sources/MicMonitor.swift" : {
+    "const-values" : "/Users/chencai/Development/Keysound/KeyboardSoundSimulator/.build/out/Intermediates.noindex/KeySound.build/Debug/KeySound-p.build/Objects-normal/arm64/MicMonitor.swiftconstvalues",
+    "dependencies" : "/Users/chencai/Development/Keysound/KeyboardSoundSimulator/.build/out/Intermediates.noindex/KeySound.build/Debug/KeySound-p.build/Objects-normal/arm64/MicMonitor.d",
+    "diagnostics" : "/Users/chencai/Development/Keysound/KeyboardSoundSimulator/.build/out/Intermediates.noindex/KeySound.build/Debug/KeySound-p.build/Objects-normal/arm64/MicMonitor.dia",
+    "object" : "/Users/chencai/Development/Keysound/KeyboardSoundSimulator/.build/out/Intermediates.noindex/KeySound.build/Debug/KeySound-p.build/Objects-normal/arm64/MicMonitor.o",
+    "swift-dependencies" : "/Users/chencai/Development/Keysound/KeyboardSoundSimulator/.build/out/Intermediates.noindex/KeySound.build/Debug/KeySound-p.build/Objects-normal/arm64/MicMonitor.swiftdeps"
+  }
+}

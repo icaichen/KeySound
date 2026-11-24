@@ -71,6 +71,12 @@ final class ProManager: ObservableObject {
         credits > 0
     }
 
+    /// Manual 3-layer Sound Lab saving & applying is unlocked permanently by Pro Pass
+    /// and works completely offline with zero AI credits.
+    var canSaveManualMix: Bool {
+        isPro
+    }
+
     var canUseAIMix: Bool {
         isPro || credits > 0
     }
@@ -186,6 +192,70 @@ final class ProManager: ObservableObject {
         return prop?.takeRetainedValue() as? String
     }
 
+    /// Syncs a verified StoreKit 2 purchase with /api/license to receive a server-signed quota token.
+    /// Falls back to granting credits locally if the server is unreachable.
+    func syncStoreKitPurchase(
+        transactionID: String,
+        productID: String,
+        plan: String,
+        creditsToGrant: Int
+    ) async {
+        if plan == "pro" {
+            await MainActor.run {
+                self.isPro = true
+            }
+        }
+
+        guard let url = URL(string: Self.licenseEndpoint) else {
+            await MainActor.run { self.credits += creditsToGrant }
+            return
+        }
+
+        var request = URLRequest(url: url)
+        request.httpMethod = "POST"
+        request.timeoutInterval = 20
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        applyClientAuthHeaders(to: &request)
+
+        let payload: [String: Any] = [
+            "action": "iap",
+            "transactionId": transactionID,
+            "productId": productID,
+            "plan": plan,
+            "creditsToGrant": creditsToGrant
+        ]
+        request.httpBody = try? JSONSerialization.data(withJSONObject: payload)
+
+        do {
+            let (data, response) = try await URLSession.shared.data(for: request)
+            let httpStatus = (response as? HTTPURLResponse)?.statusCode ?? 0
+            let json = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any]
+
+            if (200...299).contains(httpStatus),
+               let valid = json?["valid"] as? Bool, valid {
+                let serverCredits = json?["serverCredits"] as? Int
+                let quotaToken = json?["quotaToken"] as? String
+                await MainActor.run {
+                    if let quotaToken, !quotaToken.isEmpty {
+                        UserDefaults.standard.set(quotaToken, forKey: self.quotaTokenStorageKey)
+                    }
+                    if let serverCredits {
+                        self.credits = max(0, serverCredits)
+                    } else {
+                        self.credits += creditsToGrant
+                    }
+                }
+                return
+            }
+        } catch {
+            // Fall back to local credit grant if offline or server unreachable
+        }
+
+        await MainActor.run {
+            self.credits += creditsToGrant
+        }
+    }
+
     /// Activates a Creem Pro Pass or Credit Top-Up license key via /api/license.
     func activateLicense(
         _ rawKey: String,
@@ -255,7 +325,9 @@ final class ProManager: ObservableObject {
 
             DispatchQueue.main.async {
                 guard let self else { return }
-                self.isPro = true
+                if plan == "pro" {
+                    self.isPro = true
+                }
                 if let quotaToken, !quotaToken.isEmpty {
                     UserDefaults.standard.set(quotaToken, forKey: self.quotaTokenStorageKey)
                 }

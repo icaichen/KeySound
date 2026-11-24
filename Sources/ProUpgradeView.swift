@@ -2,10 +2,19 @@ import SwiftUI
 
 struct ProUpgradeView: View {
     @ObservedObject var pro = ProManager.shared
+    @ObservedObject var store = StoreKitManager.shared
     @State private var licenseInput: String = ""
     @State private var activationMessage: String?
     @State private var isError = false
     @State private var isActivating = false
+
+    private var proPriceText: String {
+        store.proProduct?.displayPrice ?? "$9.99"
+    }
+
+    private var topUpPriceText: String {
+        store.topUpProduct?.displayPrice ?? "$4.99"
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
@@ -48,29 +57,40 @@ struct ProUpgradeView: View {
                     price: "$0",
                     subtitle: "Forever free",
                     features: [
-                        "10 MIT real switch packs",
-                        "Manual 3-layer Sound Lab",
-                        "Offline Switch × Vibe matrix",
-                        "3 trial AI Sound Credits"
+                        "Play all 10 built-in switch packs",
+                        "Preview 3-layer manual mixes",
+                        "Keep playing previously saved mixes",
+                        "3 trial AI generation credits"
                     ],
                     highlighted: false
                 )
 
                 tierCard(
                     title: "Pro Pass",
-                    price: "$9.99",
-                    subtitle: "One-time · +15 Credits",
+                    price: proPriceText,
+                    subtitle: "One-time · +15 AI Credits",
                     features: [
+                        "Save & apply new 3-layer mixes",
+                        "Manual mixing works offline (0 credits)",
                         "Everything in Free",
-                        "15 AI Sound Studio packs",
-                        "0-latency 5-variant slicing",
-                        "Top-ups: $4.99 / 20 Credits"
+                        "Includes 15 AI generation credits"
                     ],
                     highlighted: true
                 )
             }
 
-            // License Activation
+            Text("AI Credits (\(topUpPriceText)): 20 non-expiring AI generation credits for Free & Pro users. Buying credits does not unlock manual mixing.")
+                .font(.caption)
+                .foregroundColor(.secondary)
+
+            if let storeMsg = store.statusMessage {
+                Text(storeMsg)
+                    .font(.caption)
+                    .foregroundColor(store.isError ? .red : .green)
+            }
+
+            #if DIRECT_DISTRIBUTION
+            // License Activation (Direct Download builds only)
             GroupBox {
                 VStack(alignment: .leading, spacing: 8) {
                     Text("Activate License or Top-Up Key")
@@ -94,11 +114,13 @@ struct ProUpgradeView: View {
                 }
                 .padding(.vertical, 4)
             }
+            #endif
 
             // Footer Actions
             HStack {
+                #if DIRECT_DISTRIBUTION
                 if !pro.isPro {
-                    Button("Get Pro Pass ($9.99)…") {
+                    Button("Get Pro Pass (\(proPriceText))…") {
                         if let url = ProManager.checkoutURL(for: "pro") {
                             NSWorkspace.shared.open(url)
                         }
@@ -106,12 +128,38 @@ struct ProUpgradeView: View {
                     .buttonStyle(.borderedProminent)
                 }
 
-                Button(pro.isPro ? "Buy 20 Credits ($4.99)…" : "Top-Up ($4.99)…") {
+                Button(pro.isPro ? "Buy 20 Credits (\(topUpPriceText))…" : "Top-Up (\(topUpPriceText))…") {
                     if let url = ProManager.checkoutURL(for: "topup") {
                         NSWorkspace.shared.open(url)
                     }
                 }
                 .buttonStyle(.bordered)
+                #else
+                if !pro.isPro {
+                    Button(store.purchasingProductID == StoreKitManager.proProductID
+                           ? "Purchasing…"
+                           : "Upgrade to Pro (\(proPriceText))") {
+                        Task { await store.purchasePro() }
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .disabled(store.purchasingProductID != nil)
+                }
+
+                Button(store.purchasingProductID == StoreKitManager.topUpProductID
+                       ? "Purchasing…"
+                       : (pro.isPro ? "Buy 20 Credits (\(topUpPriceText))" : "Top-Up (\(topUpPriceText))")) {
+                    Task { await store.purchaseTopUp() }
+                }
+                .buttonStyle(.bordered)
+                .disabled(store.purchasingProductID != nil)
+
+                Button("Restore Purchases") {
+                    Task { await store.restorePurchases() }
+                }
+                .buttonStyle(.borderless)
+                .foregroundColor(.secondary)
+                .disabled(store.purchasingProductID != nil)
+                #endif
 
                 Spacer()
 

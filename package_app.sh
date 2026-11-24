@@ -10,7 +10,7 @@ echo "Cleaning previous build..."
 swift package clean
 
 echo "Building for release..."
-swift build -c release
+swift build -c release -Xswiftc -DDIRECT_DISTRIBUTION
 
 echo "Creating App Bundle structure..."
 rm -rf "$APP_BUNDLE"
