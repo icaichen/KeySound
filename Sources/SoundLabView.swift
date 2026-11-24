@@ -14,6 +14,8 @@ struct SoundLabView: View {
     @State private var activeTab: LabTab
     @State private var recipe: SoundRecipe
     @State private var savedFlash = false
+    @State private var showSavePrompt = false
+    @State private var pendingMixName: String = ""
     @State private var showAdvanced = false
     @State private var catalog: [(pack: String, files: [String])] = []
     @State private var presets: [URL] = []
@@ -64,6 +66,19 @@ struct SoundLabView: View {
             .onChange(of: activeTab) { newTab in
                 if newTab == .studio {
                     reloadCustomPacks()
+                    let targetPackID: String? = {
+                        if let current = activeCustomPackID,
+                           customPacks.contains(where: { $0.id == current }) {
+                            return current
+                        }
+                        return customPacks.first?.id
+                    }()
+                    if let packID = targetPackID {
+                        activeCustomPackID = packID
+                        AudioEngineManager.shared.loadSounds(for: packID)
+                    }
+                } else {
+                    AudioEngineManager.shared.updateRecipe(recipe)
                 }
             }
 
@@ -679,22 +694,40 @@ struct SoundLabView: View {
                     }
                     return
                 }
-                var toSave = recipe
-                let trimmed = toSave.meta.name.trimmingCharacters(in: .whitespacesAndNewlines)
-                toSave.meta.name = trimmed.isEmpty ? "My Custom Mix" : trimmed
-                recipe = toSave
-                let savedID = AudioEngineManager.shared.saveNamedRecipe(toSave)
-                if let delegate = NSApp.delegate as? AppDelegate {
-                    delegate.preSoundLabProfile = nil
-                    delegate.loadProfiles()
-                    delegate.selectProfile(savedID)
-                }
-                withAnimation { savedFlash = true }
-                DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
-                    withAnimation { savedFlash = false }
-                }
+                let trimmed = recipe.meta.name.trimmingCharacters(in: .whitespacesAndNewlines)
+                pendingMixName = trimmed.isEmpty ? "My Custom Mix" : trimmed
+                showSavePrompt = true
             }
             .buttonStyle(.borderedProminent)
+            .sheet(isPresented: $showSavePrompt) {
+                VStack(alignment: .leading, spacing: 14) {
+                    Text("Name Your Custom Mix")
+                        .font(.headline)
+                    Text("Give this 3-layer mix a unique name so you can easily find it in your sound library.")
+                        .font(.caption)
+                        .foregroundColor(.secondary)
+                    TextField("e.g. Late Night Thock", text: $pendingMixName)
+                        .textFieldStyle(.roundedBorder)
+                        .onSubmit {
+                            saveMixWithName(pendingMixName)
+                            showSavePrompt = false
+                        }
+                    HStack {
+                        Spacer()
+                        Button("Cancel") {
+                            showSavePrompt = false
+                        }
+                        Button("Save") {
+                            saveMixWithName(pendingMixName)
+                            showSavePrompt = false
+                        }
+                        .buttonStyle(.borderedProminent)
+                        .disabled(pendingMixName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                    }
+                }
+                .padding(20)
+                .frame(width: 340)
+            }
 
             Button(pro.canSaveManualMix ? "Use This Sound" : "Use This Sound (Pro)") {
                 guard pro.canSaveManualMix else {
@@ -727,6 +760,23 @@ struct SoundLabView: View {
                     AudioEngineManager.shared.updateRecipe(preset)
                 }
             }
+        }
+    }
+
+    private func saveMixWithName(_ rawName: String) {
+        var toSave = recipe
+        let trimmed = rawName.trimmingCharacters(in: .whitespacesAndNewlines)
+        toSave.meta.name = trimmed.isEmpty ? "My Custom Mix" : trimmed
+        recipe = toSave
+        let savedID = AudioEngineManager.shared.saveNamedRecipe(toSave)
+        if let delegate = NSApp.delegate as? AppDelegate {
+            delegate.preSoundLabProfile = nil
+            delegate.loadProfiles()
+            delegate.selectProfile(savedID)
+        }
+        withAnimation { savedFlash = true }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
+            withAnimation { savedFlash = false }
         }
     }
 

@@ -54,7 +54,7 @@ enum SFXGenerator {
         let body: [String: Any] = [
             "rawPrompt": trimmed,
             "text": sfxPrompt,
-            "prompt_influence": 0.75,
+            "prompt_influence": 0.55,
             "plan": true
         ]
         let jsonData = try JSONSerialization.data(withJSONObject: body)

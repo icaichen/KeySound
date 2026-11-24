@@ -186,8 +186,12 @@ enum SoundPackCatalog {
     /// Safe wrapper around `Bundle.module.resourceURL` that never triggers a
     /// SwiftPM fatalError when running inside a packaged `.app` bundle.
     static var safeModuleResourceURL: URL? {
+        #if SWIFT_PACKAGE
         guard !Bundle.main.bundlePath.hasSuffix(".app") else { return nil }
         return Bundle.module.resourceURL
+        #else
+        return Bundle.main.resourceURL
+        #endif
     }
 
     static func soundsDirectory() -> URL? {

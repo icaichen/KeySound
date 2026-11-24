@@ -1,0 +1,397 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		01D3272D7FBA0DC58F56C92A /* MicMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94E54894B21CE16106CCA0DC /* MicMonitor.swift */; };
+		0FE9701F5D8025B8397441DF /* EnvConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95094F52D5C219A9F7ABFE23 /* EnvConfig.swift */; };
+		136155C057A54C034187CFF2 /* Recipe.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2125211B7539D32756133B30 /* Recipe.swift */; };
+		1FC9EFAEC6A48201D253A728 /* AudioSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69505179B5A4B951D8AEC849 /* AudioSettings.swift */; };
+		246BF277EC2F03E28B266C66 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D7D997E22A3E99DEF539BF3 /* main.swift */; };
+		2D0297EBFB28FF865BE9B5FB /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 481AABAB9246B3886604F4D1 /* SettingsView.swift */; };
+		3B706824F5AAC532BB763D1E /* StoreKitManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26B46AB0BDBB23A0BDA1AE46 /* StoreKitManager.swift */; };
+		3FF77EFA4494E72F4BFD4830 /* Recipes in Resources */ = {isa = PBXBuildFile; fileRef = 10962C1033FB80FCC6AB55FB /* Recipes */; };
+		4C64C1A27B5437DDAEEF542F /* SoundLabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52DDDCE8C2D8113021490676 /* SoundLabView.swift */; };
+		5EDAF22F11126E889A46E3B8 /* RecipeEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEF8BFC7B2C455EB889D0A8D /* RecipeEngine.swift */; };
+		9407689AB197B3ABD8D86823 /* AudioEngineManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22C56977E994D1C80F26E2D7 /* AudioEngineManager.swift */; };
+		9A92C6CB3FFA7F412878687E /* AISoundDesigner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D22621A280C7DF78EB73C25 /* AISoundDesigner.swift */; };
+		B5B9A7D3BE0EEF3B48351FE9 /* SoundPackCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = D84D40959924CF52BC6B19FB /* SoundPackCatalog.swift */; };
+		C1CCD26EEF2E76B19E1E3E9A /* SFXGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C96704112938B55F3EEEE81 /* SFXGenerator.swift */; };
+		C467C920B8554F9C3E172F7A /* UpdateManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9EC976B00034A916C85D7A78 /* UpdateManager.swift */; };
+		CB70EFE230C575037E19F16C /* ProManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED1A8D089247C8386139E8D6 /* ProManager.swift */; };
+		D21826280CA24DBE3562E548 /* Sounds in Resources */ = {isa = PBXBuildFile; fileRef = E2F42F11E70C5CC14F265902 /* Sounds */; };
+		DA82925A227923DBF967DD6F /* SoundPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 743FDF4250E38F28D7408A30 /* SoundPickerView.swift */; };
+		E2C86E0810464F9FE9444E72 /* KeySound.icns in Resources */ = {isa = PBXBuildFile; fileRef = 5D9A028529638823511E4540 /* KeySound.icns */; };
+		EB9C82181731F3EB0078A32C /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C6CC4875410182398C294E0 /* AppDelegate.swift */; };
+		FB330036AE9BBDB8233A2EA6 /* ProUpgradeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 346BD9844811412AA3B94DAA /* ProUpgradeView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		00E65ADF591391A48F7AFEC9 /* KeySound.storekit */ = {isa = PBXFileReference; path = KeySound.storekit; sourceTree = "<group>"; };
+		10962C1033FB80FCC6AB55FB /* Recipes */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Recipes; path = Sources/Recipes; sourceTree = SOURCE_ROOT; };
+		1C96704112938B55F3EEEE81 /* SFXGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SFXGenerator.swift; sourceTree = "<group>"; };
+		2125211B7539D32756133B30 /* Recipe.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Recipe.swift; sourceTree = "<group>"; };
+		22C56977E994D1C80F26E2D7 /* AudioEngineManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioEngineManager.swift; sourceTree = "<group>"; };
+		26B46AB0BDBB23A0BDA1AE46 /* StoreKitManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreKitManager.swift; sourceTree = "<group>"; };
+		346BD9844811412AA3B94DAA /* ProUpgradeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProUpgradeView.swift; sourceTree = "<group>"; };
+		481AABAB9246B3886604F4D1 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		4C6CC4875410182398C294E0 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		4D22621A280C7DF78EB73C25 /* AISoundDesigner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AISoundDesigner.swift; sourceTree = "<group>"; };
+		52DDDCE8C2D8113021490676 /* SoundLabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundLabView.swift; sourceTree = "<group>"; };
+		5D9A028529638823511E4540 /* KeySound.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = KeySound.icns; sourceTree = "<group>"; };
+		69505179B5A4B951D8AEC849 /* AudioSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioSettings.swift; sourceTree = "<group>"; };
+		743FDF4250E38F28D7408A30 /* SoundPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundPickerView.swift; sourceTree = "<group>"; };
+		7D7D997E22A3E99DEF539BF3 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
+		94E54894B21CE16106CCA0DC /* MicMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MicMonitor.swift; sourceTree = "<group>"; };
+		95094F52D5C219A9F7ABFE23 /* EnvConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EnvConfig.swift; sourceTree = "<group>"; };
+		9EC976B00034A916C85D7A78 /* UpdateManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateManager.swift; sourceTree = "<group>"; };
+		BEF8BFC7B2C455EB889D0A8D /* RecipeEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeEngine.swift; sourceTree = "<group>"; };
+		D84D40959924CF52BC6B19FB /* SoundPackCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundPackCatalog.swift; sourceTree = "<group>"; };
+		E2F42F11E70C5CC14F265902 /* Sounds */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Sounds; path = Sources/Sounds; sourceTree = SOURCE_ROOT; };
+		ED1A8D089247C8386139E8D6 /* ProManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProManager.swift; sourceTree = "<group>"; };
+		FD368734190903F5D666AC46 /* KeySound.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = KeySound.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		016AF100C1C85D8D1BFC4CD0 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				FD368734190903F5D666AC46 /* KeySound.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		0C58D3BBE044BF65C90A0A3F /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				4C6CC4875410182398C294E0 /* AppDelegate.swift */,
+				22C56977E994D1C80F26E2D7 /* AudioEngineManager.swift */,
+				69505179B5A4B951D8AEC849 /* AudioSettings.swift */,
+				95094F52D5C219A9F7ABFE23 /* EnvConfig.swift */,
+				7D7D997E22A3E99DEF539BF3 /* main.swift */,
+				94E54894B21CE16106CCA0DC /* MicMonitor.swift */,
+				ED1A8D089247C8386139E8D6 /* ProManager.swift */,
+				346BD9844811412AA3B94DAA /* ProUpgradeView.swift */,
+				481AABAB9246B3886604F4D1 /* SettingsView.swift */,
+				52DDDCE8C2D8113021490676 /* SoundLabView.swift */,
+				D84D40959924CF52BC6B19FB /* SoundPackCatalog.swift */,
+				743FDF4250E38F28D7408A30 /* SoundPickerView.swift */,
+				26B46AB0BDBB23A0BDA1AE46 /* StoreKitManager.swift */,
+				9EC976B00034A916C85D7A78 /* UpdateManager.swift */,
+				1EFE1EDA99970B376BBED286 /* Recipe */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		1EFE1EDA99970B376BBED286 /* Recipe */ = {
+			isa = PBXGroup;
+			children = (
+				4D22621A280C7DF78EB73C25 /* AISoundDesigner.swift */,
+				2125211B7539D32756133B30 /* Recipe.swift */,
+				BEF8BFC7B2C455EB889D0A8D /* RecipeEngine.swift */,
+				1C96704112938B55F3EEEE81 /* SFXGenerator.swift */,
+			);
+			path = Recipe;
+			sourceTree = "<group>";
+		};
+		9C762C9BFB3A0F878D5F204D = {
+			isa = PBXGroup;
+			children = (
+				5D9A028529638823511E4540 /* KeySound.icns */,
+				00E65ADF591391A48F7AFEC9 /* KeySound.storekit */,
+				10962C1033FB80FCC6AB55FB /* Recipes */,
+				E2F42F11E70C5CC14F265902 /* Sounds */,
+				0C58D3BBE044BF65C90A0A3F /* Sources */,
+				016AF100C1C85D8D1BFC4CD0 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		E9B62AFFEA0EAF4CCC2BE45C /* KeySound */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 12C64A21F30EE60315B3BF36 /* Build configuration list for PBXNativeTarget "KeySound" */;
+			buildPhases = (
+				F611D591B0BA886F04B461DF /* Sources */,
+				89CED336AFED538C4C5456A2 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = KeySound;
+			packageProductDependencies = (
+			);
+			productName = KeySound;
+			productReference = FD368734190903F5D666AC46 /* KeySound.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		956436153BC69EE234F4322E /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					E9B62AFFEA0EAF4CCC2BE45C = {
+						DevelopmentTeam = G8C56JYBN5;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 56A472209D29B6554968A5B8 /* Build configuration list for PBXProject "KeySound" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 9C762C9BFB3A0F878D5F204D;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				E9B62AFFEA0EAF4CCC2BE45C /* KeySound */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		89CED336AFED538C4C5456A2 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E2C86E0810464F9FE9444E72 /* KeySound.icns in Resources */,
+				3FF77EFA4494E72F4BFD4830 /* Recipes in Resources */,
+				D21826280CA24DBE3562E548 /* Sounds in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		F611D591B0BA886F04B461DF /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9A92C6CB3FFA7F412878687E /* AISoundDesigner.swift in Sources */,
+				EB9C82181731F3EB0078A32C /* AppDelegate.swift in Sources */,
+				9407689AB197B3ABD8D86823 /* AudioEngineManager.swift in Sources */,
+				1FC9EFAEC6A48201D253A728 /* AudioSettings.swift in Sources */,
+				0FE9701F5D8025B8397441DF /* EnvConfig.swift in Sources */,
+				01D3272D7FBA0DC58F56C92A /* MicMonitor.swift in Sources */,
+				CB70EFE230C575037E19F16C /* ProManager.swift in Sources */,
+				FB330036AE9BBDB8233A2EA6 /* ProUpgradeView.swift in Sources */,
+				136155C057A54C034187CFF2 /* Recipe.swift in Sources */,
+				5EDAF22F11126E889A46E3B8 /* RecipeEngine.swift in Sources */,
+				C1CCD26EEF2E76B19E1E3E9A /* SFXGenerator.swift in Sources */,
+				2D0297EBFB28FF865BE9B5FB /* SettingsView.swift in Sources */,
+				4C64C1A27B5437DDAEEF542F /* SoundLabView.swift in Sources */,
+				B5B9A7D3BE0EEF3B48351FE9 /* SoundPackCatalog.swift in Sources */,
+				DA82925A227923DBF967DD6F /* SoundPickerView.swift in Sources */,
+				3B706824F5AAC532BB763D1E /* StoreKitManager.swift in Sources */,
+				C467C920B8554F9C3E172F7A /* UpdateManager.swift in Sources */,
+				246BF277EC2F03E28B266C66 /* main.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		48D8D75BA03553A5A0FA8A4A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		8100CF18ACC84A4729BA3FEB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		AACA35D9B16193BE000CA785 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = "KeySound-AppStore.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = G8C56JYBN5;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.keysound.KeySound;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.9;
+			};
+			name = Release;
+		};
+		AFD3904F312DFA4D3BA211AA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = "KeySound-AppStore.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = G8C56JYBN5;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.keysound.KeySound;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.9;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		12C64A21F30EE60315B3BF36 /* Build configuration list for PBXNativeTarget "KeySound" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AFD3904F312DFA4D3BA211AA /* Debug */,
+				AACA35D9B16193BE000CA785 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		56A472209D29B6554968A5B8 /* Build configuration list for PBXProject "KeySound" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				48D8D75BA03553A5A0FA8A4A /* Debug */,
+				8100CF18ACC84A4729BA3FEB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 956436153BC69EE234F4322E /* Project object */;
+}

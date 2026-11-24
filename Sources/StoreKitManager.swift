@@ -161,36 +161,32 @@ final class StoreKitManager: ObservableObject {
         guard transaction.revocationDate == nil else { return }
 
         let txID = String(transaction.id)
+        let dedupKey = "\(txID)-\(Int(transaction.purchaseDate.timeIntervalSince1970))"
         var processed = Set(UserDefaults.standard.stringArray(forKey: processedTransactionsKey) ?? [])
-        let alreadyProcessed = processed.contains(txID)
+        let alreadyProcessed = processed.contains(dedupKey)
 
         if transaction.productID == Self.proProductID {
             ProManager.shared.isPro = true
-            if !alreadyProcessed {
-                let credits = isRestore ? 0 : 15
-                if credits > 0 {
-                    await ProManager.shared.syncStoreKitPurchase(
-                        transactionID: txID,
-                        productID: transaction.productID,
-                        plan: "pro",
-                        creditsToGrant: credits
-                    )
-                }
-                processed.insert(txID)
+            if !isRestore && !alreadyProcessed {
+                await ProManager.shared.syncStoreKitPurchase(
+                    transactionID: dedupKey,
+                    productID: transaction.productID,
+                    plan: "pro",
+                    creditsToGrant: 15
+                )
+                processed.insert(dedupKey)
                 UserDefaults.standard.set(Array(processed), forKey: processedTransactionsKey)
-                if !isRestore {
-                    statusMessage = "KeySound Pro unlocked! Added 15 AI Sound Credits."
-                    isError = false
-                }
+                statusMessage = "KeySound Pro unlocked! Added 15 AI Sound Credits."
+                isError = false
             }
-        } else if transaction.productID == Self.topUpProductID, !alreadyProcessed {
+        } else if transaction.productID == Self.topUpProductID, !isRestore, !alreadyProcessed {
             await ProManager.shared.syncStoreKitPurchase(
-                transactionID: txID,
+                transactionID: dedupKey,
                 productID: transaction.productID,
                 plan: "topup",
                 creditsToGrant: 20
             )
-            processed.insert(txID)
+            processed.insert(dedupKey)
             UserDefaults.standard.set(Array(processed), forKey: processedTransactionsKey)
             statusMessage = "Top-up applied! Added 20 AI Sound Credits."
             isError = false

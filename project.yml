@@ -1,0 +1,38 @@
+name: KeySound
+options:
+  bundleIdPrefix: com.keysound
+  deploymentTarget:
+    macOS: "12.0"
+targets:
+  KeySound:
+    type: application
+    platform: macOS
+    sources:
+      - path: Sources
+        excludes:
+          - "Sounds/**"
+          - "Recipes/**"
+      - path: Sources/Sounds
+        type: folder
+        buildPhase: resources
+      - path: Sources/Recipes
+        type: folder
+        buildPhase: resources
+      - path: KeySound.icns
+        buildPhase: resources
+      - path: KeySound.storekit
+        buildPhase: none
+    entitlements:
+      path: KeySound-AppStore.entitlements
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.keysound.KeySound
+        INFOPLIST_FILE: Info.plist
+        DEVELOPMENT_TEAM: G8C56JYBN5
+        CODE_SIGN_STYLE: Automatic
+        ENABLE_HARDENED_RUNTIME: YES
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_VERSION: "5.9"
+    scheme:
+      storeKitConfiguration: KeySound.storekit

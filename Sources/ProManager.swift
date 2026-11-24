@@ -206,6 +206,11 @@ final class ProManager: ObservableObject {
             }
         }
 
+        // Preserve any initial 3 trial credits on the server before adding paid credits.
+        if currentQuotaToken == nil {
+            _ = try? await ensureQuotaToken()
+        }
+
         guard let url = URL(string: Self.licenseEndpoint) else {
             await MainActor.run { self.credits += creditsToGrant }
             return

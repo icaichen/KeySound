@@ -44,6 +44,9 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             .store(in: &cancellables)
 
         let pro = ProManager.shared
+        #if !DIRECT_DISTRIBUTION
+        _ = StoreKitManager.shared
+        #endif
         Publishers.CombineLatest(pro.$isPro, pro.$credits)
             .receive(on: DispatchQueue.main)
             .sink { [weak self] _, _ in
