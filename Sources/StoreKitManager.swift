@@ -1,3 +1,4 @@
+import AppKit
 import Foundation
 import StoreKit
 
@@ -20,13 +21,14 @@ final class StoreKitManager: ObservableObject {
     @Published var isError = false
 
     private var transactionListenerTask: Task<Void, Never>?
+    private var deliveringTransactions: Set<UInt64> = []
     private let processedTransactionsKey = "keysound.processedStoreKitTxIds"
 
     private init() {
         transactionListenerTask = listenForTransactions()
         Task {
             await loadProducts()
-            await syncEntitlementsFromAppStore()
+            _ = await syncEntitlementsFromAppStore()
         }
     }
 
@@ -80,12 +82,18 @@ final class StoreKitManager: ObservableObject {
         defer { purchasingProductID = nil }
 
         do {
-            let result = try await product.purchase()
+            NSApp.activate(ignoringOtherApps: true)
+            print("[StoreKit] purchasing \(product.id) type=\(product.type) price=\(product.displayPrice)")
+            let options: Set<Product.PurchaseOption> = [.appAccountToken(ProManager.shared.storeKitAccountToken)]
+            let result: Product.PurchaseResult
+            if #available(macOS 15.2, *), let window = NSApp.keyWindow ?? NSApp.mainWindow {
+                result = try await product.purchase(confirmIn: window, options: options)
+            } else {
+                result = try await product.purchase(options: options)
+            }
             switch result {
             case .success(let verification):
-                let transaction = try verify(verification)
-                await handleVerifiedTransaction(transaction)
-                await transaction.finish()
+                await deliverPurchase(verification)
             case .userCancelled:
                 break
             case .pending:
@@ -96,6 +104,7 @@ final class StoreKitManager: ObservableObject {
                 isError = true
             }
         } catch {
+            print("[StoreKit] purchase failed for \(productID): \(String(reflecting: error))")
             statusMessage = "Purchase failed: \(error.localizedDescription)"
             isError = true
         }
@@ -106,8 +115,9 @@ final class StoreKitManager: ObservableObject {
         isError = false
         do {
             try await AppStore.sync()
-            await syncEntitlementsFromAppStore()
-            if ProManager.shared.isPro {
+            let restoredPro = await syncEntitlementsFromAppStore()
+            if isError { return }
+            if restoredPro {
                 statusMessage = "Purchases restored. KeySound Pro is active."
                 isError = false
             } else {
@@ -120,76 +130,82 @@ final class StoreKitManager: ObservableObject {
         }
     }
 
-    private func syncEntitlementsFromAppStore() async {
+    private func syncEntitlementsFromAppStore() async -> Bool {
+        for await result in Transaction.unfinished {
+            await deliverPurchase(result)
+        }
+
         for await result in Transaction.currentEntitlements {
             if case .verified(let transaction) = result,
                transaction.productID == Self.proProductID,
                transaction.revocationDate == nil {
-                await handleVerifiedTransaction(transaction, isRestore: true)
+                ProManager.shared.isPro = true
+                return true
             }
         }
+        return false
     }
 
     private func listenForTransactions() -> Task<Void, Never> {
-        Task.detached { [weak self] in
+        Task { [weak self] in
             for await result in Transaction.updates {
                 guard let self else { return }
-                do {
-                    let transaction = try await self.verify(result)
-                    await self.handleVerifiedTransaction(transaction)
-                    await transaction.finish()
-                } catch {
-                    await MainActor.run {
-                        self.statusMessage = "Transaction verification failed: \(error.localizedDescription)"
-                        self.isError = true
-                    }
-                }
+                await self.deliverPurchase(result)
             }
         }
     }
 
-    private func verify<T>(_ result: VerificationResult<T>) throws -> T {
-        switch result {
-        case .verified(let safe):
-            return safe
-        case .unverified(_, let error):
-            throw error
+    private func deliverPurchase(_ result: VerificationResult<Transaction>) async {
+        guard case .verified(let transaction) = result else {
+            statusMessage = "Apple could not verify this purchase."
+            isError = true
+            return
         }
-    }
+        guard let expectedCredits = [
+            Self.proProductID: 15,
+            Self.topUpProductID: 20
+        ][transaction.productID] else { return }
 
-    private func handleVerifiedTransaction(_ transaction: Transaction, isRestore: Bool = false) async {
-        guard transaction.revocationDate == nil else { return }
+        if transaction.revocationDate != nil {
+            await transaction.finish()
+            return
+        }
+        guard deliveringTransactions.insert(transaction.id).inserted else { return }
+        defer { deliveringTransactions.remove(transaction.id) }
 
         let txID = String(transaction.id)
-        let dedupKey = "\(txID)-\(Int(transaction.purchaseDate.timeIntervalSince1970))"
-        var processed = Set(UserDefaults.standard.stringArray(forKey: processedTransactionsKey) ?? [])
-        let alreadyProcessed = processed.contains(dedupKey)
+        let previousKey = "\(txID)-\(Int(transaction.purchaseDate.timeIntervalSince1970))"
+        let processed = Set(UserDefaults.standard.stringArray(forKey: processedTransactionsKey) ?? [])
+        if processed.contains(previousKey) || processed.contains(txID) {
+            if transaction.productID == Self.proProductID { ProManager.shared.isPro = true }
+            await transaction.finish()
+            return
+        }
 
-        if transaction.productID == Self.proProductID {
-            ProManager.shared.isPro = true
-            if !isRestore && !alreadyProcessed {
-                await ProManager.shared.syncStoreKitPurchase(
-                    transactionID: dedupKey,
-                    productID: transaction.productID,
-                    plan: "pro",
-                    creditsToGrant: 15
-                )
-                processed.insert(dedupKey)
-                UserDefaults.standard.set(Array(processed), forKey: processedTransactionsKey)
-                statusMessage = "KeySound Pro unlocked! Added 15 AI Sound Credits."
-                isError = false
-            }
-        } else if transaction.productID == Self.topUpProductID, !isRestore, !alreadyProcessed {
-            await ProManager.shared.syncStoreKitPurchase(
-                transactionID: dedupKey,
-                productID: transaction.productID,
-                plan: "topup",
-                creditsToGrant: 20
+        do {
+            let granted = try await ProManager.shared.syncStoreKitPurchase(
+                signedTransaction: result.jwsRepresentation,
+                transactionID: txID,
+                expectedCredits: expectedCredits
             )
-            processed.insert(dedupKey)
-            UserDefaults.standard.set(Array(processed), forKey: processedTransactionsKey)
-            statusMessage = "Top-up applied! Added 20 AI Sound Credits."
+            var delivered = Set(UserDefaults.standard.stringArray(forKey: processedTransactionsKey) ?? [])
+            delivered.insert(previousKey)
+            UserDefaults.standard.set(Array(delivered), forKey: processedTransactionsKey)
+            if transaction.productID == Self.proProductID {
+                ProManager.shared.isPro = true
+                statusMessage = granted > 0
+                    ? "KeySound Pro unlocked! Added \(granted) AI Sound Credits."
+                    : "KeySound Pro is active. Your credits are up to date."
+            } else {
+                statusMessage = granted > 0
+                    ? "Top-up applied! Added \(granted) AI Sound Credits."
+                    : "This top-up was already applied. Your credits are up to date."
+            }
             isError = false
+            await transaction.finish()
+        } catch {
+            statusMessage = "Credit delivery is pending. Use Restore Purchases or reopen KeySound to retry. \(error.localizedDescription)"
+            isError = true
         }
     }
 }

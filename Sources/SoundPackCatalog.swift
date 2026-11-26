@@ -127,27 +127,27 @@ enum SoundPackCatalog {
         // Classic / synthesized packs
         "Thocky": SoundPackInfo(
             id: "Thocky",
-            displayName: "Thocky (Synth)",
+            displayName: "Thocky",
             category: .classic,
             feel: .linear,
-            summary: "Synthesized low-end thock profile.",
-            license: "Original"
+            summary: "Low-end thock shaped from Cherry MX Black (PBT) recordings.",
+            license: "MIT · MechvibesDX"
         ),
         "Creamy": SoundPackInfo(
             id: "Creamy",
-            displayName: "Creamy (Synth)",
+            displayName: "Creamy",
             category: .classic,
-            feel: .linear,
-            summary: "Synthesized soft creamy profile.",
-            license: "Original"
+            feel: .tactile,
+            summary: "Soft, rounded typing sounds shaped from EG Oreo recordings.",
+            license: "MIT · MechvibesDX"
         ),
         "Mahjong": SoundPackInfo(
             id: "Mahjong",
             displayName: "Mahjong Tiles",
             category: .classic,
             feel: .novelty,
-            summary: "Crisp tile-clack novelty sound.",
-            license: "Original"
+            summary: "Tile-like clack using Gateron Black Ink switch recordings.",
+            license: "MIT · kbsim"
         ),
         "MX_Blue": SoundPackInfo(
             id: "MX_Blue",

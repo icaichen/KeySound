@@ -28,6 +28,8 @@ struct SoundLabView: View {
 
     // AI Sound Studio (Pro SFX Pack) state
     @State private var sfxPrompt: String = ""
+    @AppStorage("AIProviderPromptSharingAccepted") private var hasAcceptedPromptSharing = false
+    @State private var promptAwaitingConsent: String?
     @State private var isGeneratingSFX = false
     @State private var sfxStatus: String?
     @State private var sfxError: String?
@@ -94,6 +96,18 @@ struct SoundLabView: View {
             testTypingBar
         }
         .frame(width: 580, height: 650)
+        .alert("Share your prompt with AI providers?", isPresented: Binding(
+            get: { promptAwaitingConsent != nil },
+            set: { if !$0 { promptAwaitingConsent = nil } }
+        ), presenting: promptAwaitingConsent) { prompt in
+            Button("Allow and Generate") {
+                hasAcceptedPromptSharing = true
+                submitSFXPack(prompt)
+            }
+            Button("Cancel", role: .cancel) {}
+        } message: { _ in
+            Text("To generate your sound pack, KeySound sends your description to its server and may share it with DeepSeek and ElevenLabs. Avoid including personal or confidential information.")
+        }
         .onAppear {
             catalog = AudioEngineManager.shared.sampleCatalog()
             presets = AudioEngineManager.shared.bundledPresetURLs()
@@ -315,7 +329,15 @@ struct SoundLabView: View {
         }
         let prompt = sfxPrompt.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !prompt.isEmpty else { return }
+        guard hasAcceptedPromptSharing else {
+            promptAwaitingConsent = prompt
+            return
+        }
 
+        submitSFXPack(prompt)
+    }
+
+    private func submitSFXPack(_ prompt: String) {
         sfxError = nil
         sfxStatus = nil
         isGeneratingSFX = true

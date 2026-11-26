@@ -4,6 +4,7 @@ struct SettingsView: View {
     @ObservedObject var settings = AudioSettings.shared
     @ObservedObject var updater = UpdateManager.shared
     @State private var showLicenses = false
+    @AppStorage("AIProviderPromptSharingAccepted") private var hasAcceptedPromptSharing = false
 
     var body: some View {
         ScrollView {
@@ -95,6 +96,12 @@ struct SettingsView: View {
                         #endif
                     }
                     .padding(.vertical, 4)
+                }
+
+                if hasAcceptedPromptSharing {
+                    Button("Withdraw AI Prompt Sharing Consent") {
+                        hasAcceptedPromptSharing = false
+                    }
                 }
 
                 // Attribution & Licenses

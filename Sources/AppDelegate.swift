@@ -289,6 +289,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         menu.addItem(NSMenuItem(title: proTitle, action: #selector(openProUpgradeWindow), keyEquivalent: ""))
 
         menu.addItem(NSMenuItem(title: "Settings & Credits…", action: #selector(openSettingsWindow), keyEquivalent: ","))
+        menu.addItem(NSMenuItem(title: "Privacy Policy", action: #selector(openPrivacyPolicy), keyEquivalent: ""))
 
         #if DIRECT_DISTRIBUTION
         let updateTitle: String
@@ -312,6 +313,11 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
     @objc func toggleAutoMuteOnMic() {
         AudioSettings.shared.autoMuteOnMic.toggle()
+    }
+
+    @objc func openPrivacyPolicy() {
+        guard let url = URL(string: "https://keysound.app/privacy.html") else { return }
+        NSWorkspace.shared.open(url)
     }
 
     @objc func openSoundPickerWindow() {
@@ -449,7 +455,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         eventTap = CGEvent.tapCreate(
             tap: .cgSessionEventTap,
             place: .headInsertEventTap,
-            options: .defaultTap,
+            options: .listenOnly,
             eventsOfInterest: eventMask,
             callback: eventCallback,
             userInfo: UnsafeMutableRawPointer(Unmanaged.passUnretained(self).toOpaque())

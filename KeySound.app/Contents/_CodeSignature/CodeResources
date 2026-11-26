@@ -692,30 +692,6 @@
 		<data>
 		deD7T9G2MtdATXo5opHvymIjZP0=
 		</data>
-		<key>Resources/Sounds/Opera_GX/1.wav</key>
-		<data>
-		azaRQSV3rT/gOKgHV5hrrO2oWLY=
-		</data>
-		<key>Resources/Sounds/Opera_GX/2.wav</key>
-		<data>
-		PSh7eEiXr0+4nr8fIGE/SpmElOo=
-		</data>
-		<key>Resources/Sounds/Opera_GX/3.wav</key>
-		<data>
-		lSCiZYhUkWEurf6MvrrtDoig4S0=
-		</data>
-		<key>Resources/Sounds/Opera_GX/backspace.wav</key>
-		<data>
-		lEUgB4Mr0boLdxay5d7odmbr8G8=
-		</data>
-		<key>Resources/Sounds/Opera_GX/enter.wav</key>
-		<data>
-		YF6BJbSxfejLxxTvw5mH4u8DQkQ=
-		</data>
-		<key>Resources/Sounds/Opera_GX/space.wav</key>
-		<data>
-		eSpJn8/Md50xi2Z/6sfmF/jkFBc=
-		</data>
 		<key>Resources/Sounds/Thocky/1.wav</key>
 		<data>
 		aOy5WW9U0gCJQBFK79+MoHh8tyE=
@@ -787,38 +763,6 @@
 		<key>Resources/Sounds/Topre_Purple_Hybrid_PBT_keycaps/space.wav</key>
 		<data>
 		zee6Uv6VgoMSjgy2D7hCOQRiWic=
-		</data>
-		<key>Resources/Sounds/iPhone/1.wav</key>
-		<data>
-		qEgDt79iszVubX2d8EmpQrYEUnU=
-		</data>
-		<key>Resources/Sounds/iPhone/2.wav</key>
-		<data>
-		jZDwMyNel1+Qz0+0DU8BxG9Tk94=
-		</data>
-		<key>Resources/Sounds/iPhone/3.wav</key>
-		<data>
-		68j8Iy7x+SxiyqVV+3pMszSpsZc=
-		</data>
-		<key>Resources/Sounds/iPhone/4.wav</key>
-		<data>
-		HBNQSjdrk8PQRMstZRI4pS+hAzc=
-		</data>
-		<key>Resources/Sounds/iPhone/backspace.wav</key>
-		<data>
-		p5ELSKt0X1p0RIccKVPPbkYv0tM=
-		</data>
-		<key>Resources/Sounds/iPhone/enter.wav</key>
-		<data>
-		uXUkNeYVHgi6Ud0+/rbYzaWpwnA=
-		</data>
-		<key>Resources/Sounds/iPhone/modifier.wav</key>
-		<data>
-		YRzkNiIgstlVPXopOKQcDUbu9Vo=
-		</data>
-		<key>Resources/Sounds/iPhone/space.wav</key>
-		<data>
-		W1RxRWodE8SxXFXL27RYSu1k3DQ=
 		</data>
 	</dict>
 	<key>files2</key>
@@ -2027,48 +1971,6 @@
 			lwKF3XzvFKsOnEixEthbDMm8v89kNmj1h10A3doCQuQ=
 			</data>
 		</dict>
-		<key>Resources/Sounds/Opera_GX/1.wav</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			7mB9f/kTWK08d08QKIPkNE5pke/nc7XfYDwISBst9tI=
-			</data>
-		</dict>
-		<key>Resources/Sounds/Opera_GX/2.wav</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			eHLi0wNlVLo0yE+fsgDmhy0jeZD8b5umf5hNh+RLwgQ=
-			</data>
-		</dict>
-		<key>Resources/Sounds/Opera_GX/3.wav</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			AvwzmpLUOmSQVYtdsdZYx63aqZspHAAlf6praauWa5k=
-			</data>
-		</dict>
-		<key>Resources/Sounds/Opera_GX/backspace.wav</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			es4bfCE/XxaO+FsE7kNm/FXjvIlatYR0L0oEAAH+3j8=
-			</data>
-		</dict>
-		<key>Resources/Sounds/Opera_GX/enter.wav</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			mBkSRFaVJKimzFrtWtK4tJ12ch+803Sfxu0P490G9+I=
-			</data>
-		</dict>
-		<key>Resources/Sounds/Opera_GX/space.wav</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			Pr4ZgKCVFXAtGq5wIhCuwdbMQCyPN9dZlFyFDyfJyyU=
-			</data>
-		</dict>
 		<key>Resources/Sounds/Thocky/1.wav</key>
 		<dict>
 			<key>hash2</key>
@@ -2193,62 +2095,6 @@
 			<key>hash2</key>
 			<data>
 			nlNhY5UNkbtODIsiqW1HfKES/JYgx1dhcyT7K/QXtSc=
-			</data>
-		</dict>
-		<key>Resources/Sounds/iPhone/1.wav</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			RMJTqoj8f19RkAXUgHhvZnqQSNQYwIZI/KP2q5O2ezc=
-			</data>
-		</dict>
-		<key>Resources/Sounds/iPhone/2.wav</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			wXbniq6VGDUDck39CbHHraqJE7sDconA26sKu7GJbXs=
-			</data>
-		</dict>
-		<key>Resources/Sounds/iPhone/3.wav</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			fx46AjdIjDYGfPeRvS114Y9TPoo0HCtkPLYVLPyc+L0=
-			</data>
-		</dict>
-		<key>Resources/Sounds/iPhone/4.wav</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			j2sPsuOtjEjXDmwAOFl/LeIdzkMecX0AE9Cbd/u7Tco=
-			</data>
-		</dict>
-		<key>Resources/Sounds/iPhone/backspace.wav</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			B+pGcPh4fGiwYOOBUCrUOQHKhBJ9F6t7Z4IdustgceM=
-			</data>
-		</dict>
-		<key>Resources/Sounds/iPhone/enter.wav</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			So6DlGxqT/CsiJD90Gdd4ruzbycFjpFPRGF7P9s6+mQ=
-			</data>
-		</dict>
-		<key>Resources/Sounds/iPhone/modifier.wav</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			LHXzCJ/FwrhGP4G66rkHHICdB10srkcpSWiNpjDCRjE=
-			</data>
-		</dict>
-		<key>Resources/Sounds/iPhone/space.wav</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			AHjLwUV3/L4216FmALRxH30DZ2h9nA96xyLjXhSMK/4=
 			</data>
 		</dict>
 	</dict>

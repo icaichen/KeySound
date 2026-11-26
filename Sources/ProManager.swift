@@ -112,6 +112,32 @@ final class ProManager: ObservableObject {
         return generated
     }
 
+    var storeKitAccountToken: UUID {
+        let key = "keysound-storekit:" + deviceId.lowercased()
+        var bytes = Array(SHA256.hash(data: Data(key.utf8)).prefix(16))
+        bytes[6] = (bytes[6] & 0x0f) | 0x40
+        bytes[8] = (bytes[8] & 0x3f) | 0x80
+        return UUID(uuid: (
+            bytes[0], bytes[1], bytes[2], bytes[3], bytes[4], bytes[5], bytes[6], bytes[7],
+            bytes[8], bytes[9], bytes[10], bytes[11], bytes[12], bytes[13], bytes[14], bytes[15]
+        ))
+    }
+
+    private struct QuotaTokenMetadata: Decodable {
+        let sub: String
+        let seq: Int
+        let exp: Double
+
+        init?(token: String) {
+            let payload = token.split(separator: ".").first ?? ""
+            var base64 = payload.replacingOccurrences(of: "-", with: "+").replacingOccurrences(of: "_", with: "/")
+            base64 += String(repeating: "=", count: (4 - base64.count % 4) % 4)
+            guard let data = Data(base64Encoded: base64),
+                  let metadata = try? JSONDecoder().decode(Self.self, from: data) else { return nil }
+            self = metadata
+        }
+    }
+
     var currentQuotaToken: String? {
         let token = UserDefaults.standard.string(forKey: quotaTokenStorageKey)?.trimmingCharacters(in: .whitespacesAndNewlines)
         return (token?.isEmpty == false) ? token : nil
@@ -120,6 +146,12 @@ final class ProManager: ObservableObject {
     func applyServerQuota(token: String?, remainingCredits: Int?) {
         let update = {
             if let token, !token.isEmpty {
+                if let currentToken = self.currentQuotaToken,
+                   let current = QuotaTokenMetadata(token: currentToken),
+                   let incoming = QuotaTokenMetadata(token: token),
+                   current.sub == incoming.sub, current.seq > incoming.seq {
+                    return
+                }
                 UserDefaults.standard.set(token, forKey: self.quotaTokenStorageKey)
             }
             if let remainingCredits {
@@ -156,7 +188,9 @@ final class ProManager: ObservableObject {
 
     /// Ensures the app has a server-signed quota token (requesting the 3-credit trial grant if needed).
     func ensureQuotaToken() async throws -> String {
-        if let existing = currentQuotaToken {
+        if let existing = currentQuotaToken,
+           let metadata = QuotaTokenMetadata(token: existing),
+           metadata.exp > Date().timeIntervalSince1970 * 1_000 {
             return existing
         }
         guard let url = URL(string: Self.licenseEndpoint) else {
@@ -192,73 +226,44 @@ final class ProManager: ObservableObject {
         return prop?.takeRetainedValue() as? String
     }
 
-    /// Syncs a verified StoreKit 2 purchase with /api/license to receive a server-signed quota token.
-    /// Falls back to granting credits locally if the server is unreachable.
+    /// Delivers credits only after the server verifies Apple's signed transaction.
+    @MainActor
     func syncStoreKitPurchase(
+        signedTransaction: String,
         transactionID: String,
-        productID: String,
-        plan: String,
-        creditsToGrant: Int
-    ) async {
-        if plan == "pro" {
-            await MainActor.run {
-                self.isPro = true
-            }
-        }
-
-        // Preserve any initial 3 trial credits on the server before adding paid credits.
-        if currentQuotaToken == nil {
-            _ = try? await ensureQuotaToken()
-        }
-
+        expectedCredits: Int
+    ) async throws -> Int {
         guard let url = URL(string: Self.licenseEndpoint) else {
-            await MainActor.run { self.credits += creditsToGrant }
-            return
+            throw LicenseActivationError.invalidResponse
         }
 
         var request = URLRequest(url: url)
         request.httpMethod = "POST"
-        request.timeoutInterval = 20
+        request.timeoutInterval = 30
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         applyClientAuthHeaders(to: &request)
-
-        let payload: [String: Any] = [
+        request.httpBody = try JSONSerialization.data(withJSONObject: [
             "action": "iap",
-            "transactionId": transactionID,
-            "productId": productID,
-            "plan": plan,
-            "creditsToGrant": creditsToGrant
-        ]
-        request.httpBody = try? JSONSerialization.data(withJSONObject: payload)
+            "signedTransaction": signedTransaction
+        ])
 
-        do {
-            let (data, response) = try await URLSession.shared.data(for: request)
-            let httpStatus = (response as? HTTPURLResponse)?.statusCode ?? 0
-            let json = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any]
-
-            if (200...299).contains(httpStatus),
-               let valid = json?["valid"] as? Bool, valid {
-                let serverCredits = json?["serverCredits"] as? Int
-                let quotaToken = json?["quotaToken"] as? String
-                await MainActor.run {
-                    if let quotaToken, !quotaToken.isEmpty {
-                        UserDefaults.standard.set(quotaToken, forKey: self.quotaTokenStorageKey)
-                    }
-                    if let serverCredits {
-                        self.credits = max(0, serverCredits)
-                    } else {
-                        self.credits += creditsToGrant
-                    }
-                }
-                return
-            }
-        } catch {
-            // Fall back to local credit grant if offline or server unreachable
+        let (data, response) = try await URLSession.shared.data(for: request)
+        let httpStatus = (response as? HTTPURLResponse)?.statusCode ?? 0
+        let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any]
+        guard (200...299).contains(httpStatus), json?["valid"] as? Bool == true else {
+            let message = json?["error"] as? String ?? "KeySound could not confirm the credit balance."
+            throw LicenseActivationError.serverError(message)
+        }
+        guard json?["transactionId"] as? String == transactionID,
+              let granted = json?["creditsToGrant"] as? Int,
+              granted == expectedCredits || granted == 0,
+              let balance = json?["serverCredits"] as? Int, balance >= 0,
+              let token = json?["quotaToken"] as? String, !token.isEmpty else {
+            throw LicenseActivationError.invalidResponse
         }
 
-        await MainActor.run {
-            self.credits += creditsToGrant
-        }
+        applyServerQuota(token: token, remainingCredits: balance)
+        return granted
     }
 
     /// Activates a Creem Pro Pass or Credit Top-Up license key via /api/license.

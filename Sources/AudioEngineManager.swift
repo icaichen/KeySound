@@ -169,6 +169,7 @@ class AudioEngineManager: ObservableObject {
             
             self.soundBuffers.removeAll()
             self.specialSoundBuffers.removeAll()
+            self.convertedBufferCache.removeAll()
             
             // Recipe mode: Sound Lab workspace or a named Saved Mix
             if profile == AudioEngineManager.recipeProfileName {
@@ -646,9 +647,17 @@ class AudioEngineManager: ObservableObject {
         return Float(1.0 - t * 0.28 * velocitySensitivity)
     }
 
+    // Cache of buffers already converted to current player output format (avoids per-keystroke AVAudioConverter allocation)
+    private var convertedBufferCache: [ObjectIdentifier: AVAudioPCMBuffer] = [:]
+    private var convertedCacheSampleRate: Double = 0
+    private var convertedCacheChannels: AVAudioChannelCount = 0
+
     func playSound(for keyCode: Int64) {
+        let enqueuedAt = CFAbsoluteTimeGetCurrent()
         audioQueue.async { [weak self] in
             guard let self = self else { return }
+            // Drop stale keystrokes if the audio queue ever falls behind (> 80ms)
+            if CFAbsoluteTimeGetCurrent() - enqueuedAt > 0.08 { return }
             let vScale = self.velocityScale()
             
             // Recipe mode: layered sample playback
@@ -718,20 +727,32 @@ class AudioEngineManager: ObservableObject {
         let bufferToPlay: AVAudioPCMBuffer
         if buffer.format.isEqual(playerFormat) {
             bufferToPlay = buffer
-        } else if let converted = Self.convert(buffer: buffer, to: playerFormat) {
-            bufferToPlay = converted
         } else {
-            return
-        }
-        
-        if player.isPlaying {
-            player.stop() // Clear previous buffer if any (unlikely to happen often with 32 players)
+            if convertedCacheSampleRate != playerFormat.sampleRate || convertedCacheChannels != playerFormat.channelCount {
+                convertedBufferCache.removeAll()
+                convertedCacheSampleRate = playerFormat.sampleRate
+                convertedCacheChannels = playerFormat.channelCount
+            }
+            let key = ObjectIdentifier(buffer)
+            if let cached = convertedBufferCache[key] {
+                bufferToPlay = cached
+            } else if let converted = Self.convert(buffer: buffer, to: playerFormat) {
+                if convertedBufferCache.count > 128 {
+                    convertedBufferCache.removeAll()
+                }
+                convertedBufferCache[key] = converted
+                bufferToPlay = converted
+            } else {
+                return
+            }
         }
         
         player.volume = volume
         player.pan = pan
         player.scheduleBuffer(bufferToPlay, at: nil, options: .interrupts, completionHandler: nil)
-        player.play()
+        if !player.isPlaying {
+            player.play()
+        }
     }
 
     private static func convert(buffer: AVAudioPCMBuffer, to targetFormat: AVAudioFormat) -> AVAudioPCMBuffer? {

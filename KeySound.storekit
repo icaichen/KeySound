@@ -7,7 +7,7 @@
     {
       "displayPrice" : "9.99",
       "familyShareable" : false,
-      "internalID" : "KSPRO001",
+      "internalID" : "67400001",
       "localizations" : [
         {
           "description" : "Unlock all AI Sound Studio packs and receive 15 AI Sound Credits.",
@@ -22,7 +22,7 @@
     {
       "displayPrice" : "4.99",
       "familyShareable" : false,
-      "internalID" : "KSCRD020",
+      "internalID" : "67400002",
       "localizations" : [
         {
           "description" : "Add 20 AI Sound Credits to generate custom mechanical keyboard sound packs.",
